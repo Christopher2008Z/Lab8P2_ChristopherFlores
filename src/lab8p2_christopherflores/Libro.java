@@ -4,9 +4,9 @@ public class Libro {
     String Titulo;
     String Autor;
     int Año;
-    int Gen;
+    String Gen;
 
-    public Libro(String Titulo, String Autor, int Año, int Gen) {
+    public Libro(String Titulo, String Autor, int Año, String Gen) {
         this.Titulo = Titulo;
         this.Autor = Autor;
         this.Año = Año;
@@ -37,11 +37,11 @@ public class Libro {
         this.Año = Año;
     }
 
-    public int getGen() {
+    public String getGen() {
         return Gen;
     }
 
-    public void setGen(int Gen) {
+    public void setGen(String Gen) {
         this.Gen = Gen;
     }
     

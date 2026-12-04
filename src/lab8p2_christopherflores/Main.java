@@ -4,13 +4,14 @@ import java.awt.Color;
 import java.awt.Font;
 import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
+import java.util.ArrayList;
 
 /**
  *
  * @author uvato
  */
 public class Main extends javax.swing.JFrame {
-
+    public static ArrayList<Libro>lb = new ArrayList<Libro>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Main.class.getName());
 
     /**
@@ -56,7 +57,7 @@ public class Main extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         Año = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        Genero = new javax.swing.JComboBox<>();
         Regis = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
@@ -255,7 +256,7 @@ public class Main extends javax.swing.JFrame {
         jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Genero");
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Navidad", "Novela", "Ciencia", "Historia", "Infantil" }));
+        Genero.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Navidad", "Novela", "Ciencia", "Historia", "Infantil" }));
 
         Regis.setText("Registrar");
         Regis.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -292,7 +293,7 @@ public class Main extends javax.swing.JFrame {
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(Autor)
                                     .addComponent(Año)
-                                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(Genero, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 168, Short.MAX_VALUE)
                         .addComponent(jLabel9)
                         .addGap(35, 35, 35))))
@@ -318,7 +319,7 @@ public class Main extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Genero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
                 .addComponent(Regis)
                 .addContainerGap(98, Short.MAX_VALUE))
@@ -508,6 +509,8 @@ public class Main extends javax.swing.JFrame {
         String Aut = Autor.getText();
         String Tit = Titulo.getText();
         String a = Año.getText();
+        String Gen = null;
+        int pos = Genero.getSelectedIndex();
         if (a.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Año vacio");
         } else {
@@ -518,10 +521,23 @@ public class Main extends javax.swing.JFrame {
         } else {
             if (an < 1450 || an > 2026) {
                 JOptionPane.showMessageDialog(this, "Año del libro no valido");
-            } else {
+            } else { 
+                if (pos==0) {   
+                   Gen = "Navidad";
+                }else if (pos==1) {   
+                   Gen = "Novela";
+                }else if (pos==2) {   
+                   Gen = "Ciencia";
+                }else if (pos==3) {   
+                   Gen = "Historia";
+                }else if (pos==4) {   
+                   Gen = "Infantil";
+                }
                 Autor.setText("");
                 Titulo.setText("");
                 Año.setText("");
+                Libro e = new Libro(Tit,Aut,an,Gen);
+                lb.add(e);
                 JOptionPane.showMessageDialog(this, "Libro Registrado Correctamente!!!");
             }
         }
@@ -607,6 +623,7 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JButton CamTam;
     private javax.swing.JComboBox<String> EstFuente;
     private javax.swing.JTextField Fuente;
+    private javax.swing.JComboBox<String> Genero;
     private javax.swing.JButton Nav;
     private javax.swing.JLabel Princ;
     private javax.swing.JButton Rees;
@@ -617,7 +634,6 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
