@@ -291,11 +291,11 @@ public class Main extends javax.swing.JFrame {
                             .addComponent(jLabel7)
                             .addComponent(Año, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jLabel9))
-                .addGap(9, 9, 9)
+                .addGap(24, 24, 24)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
                     .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(46, 46, 46)
+                .addGap(31, 31, 31)
                 .addComponent(Regis)
                 .addContainerGap(55, Short.MAX_VALUE))
         );
@@ -475,13 +475,18 @@ public class Main extends javax.swing.JFrame {
     }//GEN-LAST:event_CamTamMouseClicked
 
     private void RegisMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_RegisMouseClicked
+        int an = 0;
+        
         String Aut = Autor.getText();
         String Tit = Titulo.getText();
         String a = Año.getText();
-        int an = Integer.parseInt(Año.getText());
+        if (a.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Año vacio");
+        }else{
+            an = Integer.parseInt(a);
+        }
         
-        
-        if (Aut.isEmpty() || Tit.isEmpty() || a.isEmpty()) {
+        if (Aut.isEmpty() || Tit.isEmpty()) {
             JOptionPane.showMessageDialog(this, "No deje espacios Vacios");
         }else if(an < 1450 || an > 2026){
             JOptionPane.showMessageDialog(this, "Año del libro no valido");
