@@ -5,13 +5,16 @@ import java.awt.Font;
 import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
 import java.util.ArrayList;
+import javax.swing.DefaultListModel;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
  * @author uvato
  */
 public class Main extends javax.swing.JFrame {
-    public static ArrayList<Libro>lb = new ArrayList<Libro>();
+
+    public static ArrayList<Libro> lb = new ArrayList<Libro>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Main.class.getName());
 
     /**
@@ -19,6 +22,12 @@ public class Main extends javax.swing.JFrame {
      */
     public Main() {
         initComponents();
+
+        DefaultListModel modelo = new DefaultListModel();
+        Lista.setModel(modelo);
+
+        DefaultTableModel tab = new DefaultTableModel();
+        Tabla.setModel(tab);
     }
 
     /**
@@ -62,12 +71,12 @@ public class Main extends javax.swing.JFrame {
         Regis = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jLabel14 = new javax.swing.JLabel();
-        jButton4 = new javax.swing.JButton();
+        Posicion = new javax.swing.JLabel();
+        Title = new javax.swing.JLabel();
+        AutorC = new javax.swing.JLabel();
+        AñoC = new javax.swing.JLabel();
+        GenC = new javax.swing.JLabel();
+        Elim = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
         Lista = new javax.swing.JList<>();
@@ -75,7 +84,7 @@ public class Main extends javax.swing.JFrame {
         jButton6 = new javax.swing.JButton();
         jButton7 = new javax.swing.JButton();
         jScrollPane3 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        Tabla = new javax.swing.JTable();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -332,25 +341,35 @@ public class Main extends javax.swing.JFrame {
 
         jPanel4.setBackground(new java.awt.Color(153, 153, 153));
 
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel10.setText("Posicion");
+        Posicion.setForeground(new java.awt.Color(0, 0, 0));
+        Posicion.setText("Posicion");
 
-        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel11.setText("Titulo");
+        Title.setForeground(new java.awt.Color(0, 0, 0));
+        Title.setText("Titulo");
 
-        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel12.setText("Autor");
+        AutorC.setForeground(new java.awt.Color(0, 0, 0));
+        AutorC.setText("Autor");
 
-        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel13.setText("Año");
+        AñoC.setForeground(new java.awt.Color(0, 0, 0));
+        AñoC.setText("Año");
 
-        jLabel14.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel14.setText("Genero");
+        GenC.setForeground(new java.awt.Color(0, 0, 0));
+        GenC.setText("Genero");
 
-        jButton4.setText("Eliminar");
+        Elim.setText("Eliminar");
+        Elim.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                ElimMouseClicked(evt);
+            }
+        });
 
         jButton5.setText("Portada");
 
+        Lista.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                ListaMouseClicked(evt);
+            }
+        });
         jScrollPane4.setViewportView(Lista);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -363,17 +382,17 @@ public class Main extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 85, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addComponent(jButton4)
+                        .addComponent(Elim)
                         .addGap(29, 29, 29)
                         .addComponent(jButton5)
                         .addGap(37, 37, 37))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel10)
-                            .addComponent(jLabel11)
-                            .addComponent(jLabel12)
-                            .addComponent(jLabel13)
-                            .addComponent(jLabel14))
+                            .addComponent(Posicion)
+                            .addComponent(Title)
+                            .addComponent(AutorC)
+                            .addComponent(AñoC)
+                            .addComponent(GenC))
                         .addGap(98, 98, 98))))
         );
         jPanel4Layout.setVerticalGroup(
@@ -382,18 +401,18 @@ public class Main extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(47, 47, 47)
-                        .addComponent(jLabel10)
+                        .addComponent(Posicion)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel11)
+                        .addComponent(Title)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel12)
+                        .addComponent(AutorC)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel13)
+                        .addComponent(AñoC)
                         .addGap(18, 18, 18)
-                        .addComponent(jLabel14)
+                        .addComponent(GenC)
                         .addGap(55, 55, 55)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton4)
+                            .addComponent(Elim)
                             .addComponent(jButton5)))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(32, 32, 32)
@@ -409,7 +428,7 @@ public class Main extends javax.swing.JFrame {
 
         jButton7.setText("Estadisticas");
 
-        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+        Tabla.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -420,7 +439,7 @@ public class Main extends javax.swing.JFrame {
                 "Libro", "Autor", "Año", "Genero"
             }
         ));
-        jScrollPane3.setViewportView(jTable2);
+        jScrollPane3.setViewportView(Tabla);
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -524,25 +543,26 @@ public class Main extends javax.swing.JFrame {
         } else {
             if (an < 1450 || an > 2026) {
                 JOptionPane.showMessageDialog(this, "Año del libro no valido");
-            } else { 
-                if (pos==0) {   
-                   Gen = "Navidad";
-                }else if (pos==1) {   
-                   Gen = "Novela";
-                }else if (pos==2) {   
-                   Gen = "Ciencia";
-                }else if (pos==3) {   
-                   Gen = "Historia";
-                }else if (pos==4) {   
-                   Gen = "Infantil";
+            } else {
+                if (pos == 0) {
+                    Gen = "Navidad";
+                } else if (pos == 1) {
+                    Gen = "Novela";
+                } else if (pos == 2) {
+                    Gen = "Ciencia";
+                } else if (pos == 3) {
+                    Gen = "Historia";
+                } else if (pos == 4) {
+                    Gen = "Infantil";
                 }
                 Autor.setText("");
                 Titulo.setText("");
                 Año.setText("");
-                Libro e = new Libro(Tit,Aut,an,Gen);
+                Libro e = new Libro(Tit, Aut, an, Gen);
                 lb.add(e);
                 JOptionPane.showMessageDialog(this, "Libro Registrado Correctamente!!!");
-                Lista.add(this,lb);
+                DefaultListModel modelos = (DefaultListModel) Lista.getModel();
+                modelos.addElement(e);
             }
         }
     }//GEN-LAST:event_RegisMouseClicked
@@ -593,6 +613,34 @@ public class Main extends javax.swing.JFrame {
         Princ.setFont(n);
     }//GEN-LAST:event_EstFuenteActionPerformed
 
+    private void ListaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ListaMouseClicked
+        int pos = Lista.getSelectedIndex();
+        if (pos < 0) {
+            JOptionPane.showMessageDialog(this, "Nada Seleccionado");
+        } else {
+            Posicion.setText("" + pos);
+            DefaultListModel modelos = (DefaultListModel) Lista.getModel();
+            Libro lb = (Libro) modelos.getElementAt(pos);
+            Title.setText(lb.getTitulo());
+            AutorC.setText(lb.getAutor());
+            AñoC.setText("" + lb.getAño());
+            GenC.setText(lb.getGen());
+        }
+
+    }//GEN-LAST:event_ListaMouseClicked
+
+    private void ElimMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ElimMouseClicked
+        int pos = Lista.getSelectedIndex();
+        if (pos < 0) {
+            JOptionPane.showMessageDialog(this, "Nada Seleccionado");
+        } else {
+            DefaultListModel modelos = (DefaultListModel) Lista.getModel();
+            modelos.remove(pos);
+            lb.remove(pos);
+            JOptionPane.showMessageDialog(this, "Libro Removido Existosamente!!!");
+        }
+    }//GEN-LAST:event_ElimMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -620,32 +668,33 @@ public class Main extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField Autor;
+    private javax.swing.JLabel AutorC;
     private javax.swing.JTextField Año;
+    private javax.swing.JLabel AñoC;
     private javax.swing.JButton CamFon;
     private javax.swing.JButton CamFuent;
     private javax.swing.JButton CamLet;
     private javax.swing.JButton CamTam;
+    private javax.swing.JButton Elim;
     private javax.swing.JComboBox<String> EstFuente;
     private javax.swing.JTextField Fuente;
+    private javax.swing.JLabel GenC;
     private javax.swing.JComboBox<String> Genero;
     private javax.swing.JList<String> Lista;
     private javax.swing.JButton Nav;
+    private javax.swing.JLabel Posicion;
     private javax.swing.JLabel Princ;
     private javax.swing.JButton Rees;
     private javax.swing.JButton Regis;
+    private javax.swing.JTable Tabla;
     private javax.swing.JTextField Tamaño;
+    private javax.swing.JLabel Title;
     private javax.swing.JTextField Titulo;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -664,6 +713,5 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable2;
     // End of variables declaration//GEN-END:variables
 }

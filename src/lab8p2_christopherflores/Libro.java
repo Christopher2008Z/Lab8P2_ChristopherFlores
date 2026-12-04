@@ -47,7 +47,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return "Libro{" + "Titulo=" + Titulo + ", Autor=" + Autor + ", A\u00f1o=" + Año + ", Gen=" + Gen + '}';
+        return "Titulo =" + Titulo + ", Autor =" + Autor + ", A\u00f1o =" + Año + ", Gen =" + Gen;
     }
     
     
