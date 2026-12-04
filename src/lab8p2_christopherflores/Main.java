@@ -177,7 +177,7 @@ public class Main extends javax.swing.JFrame {
             }
         });
 
-        Princ.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
+        Princ.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
         Princ.setForeground(new java.awt.Color(0, 0, 0));
         Princ.setText("Feliz navidad desde la biblioteca");
         Princ.setOpaque(true);
@@ -218,7 +218,7 @@ public class Main extends javax.swing.JFrame {
                                     .addComponent(Nav, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(Rees, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                             .addComponent(Princ))
-                        .addContainerGap(108, Short.MAX_VALUE))))
+                        .addContainerGap(99, Short.MAX_VALUE))))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -505,24 +505,24 @@ public class Main extends javax.swing.JFrame {
     }//GEN-LAST:event_CamLetActionPerformed
 
     private void CamFuentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamFuentMouseClicked
-        Font fuent = Princ.getFont();
-
+        
+        Font f = Princ.getFont();
         String frent = Fuente.getText();
-        int tam = fuent.getSize();
-        int est = fuent.getStyle();
-
-        Font n = new Font(frent, tam, est);
+        int tam = f.getSize();
+        int est = f.getStyle();
+        
+        Font n = new Font(frent, est, tam);
         Princ.setFont(n);
     }//GEN-LAST:event_CamFuentMouseClicked
 
     private void CamTamMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamTamMouseClicked
         Font fuent = Princ.getFont();
 
-        String frent = Fuente.getText();
+        String frent = fuent.getFontName();
         int tam = Integer.parseInt(Tamaño.getText());
         int est = fuent.getStyle();
 
-        Font n = new Font(frent, tam, est);
+        Font n = new Font(frent, est,tam);
         Princ.setFont(n);
     }//GEN-LAST:event_CamTamMouseClicked
 
