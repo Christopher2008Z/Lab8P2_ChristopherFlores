@@ -44,6 +44,11 @@ public class Libro {
     public void setGen(String Gen) {
         this.Gen = Gen;
     }
+
+    @Override
+    public String toString() {
+        return "Libro{" + "Titulo=" + Titulo + ", Autor=" + Autor + ", A\u00f1o=" + Año + ", Gen=" + Gen + '}';
+    }
     
     
 }
