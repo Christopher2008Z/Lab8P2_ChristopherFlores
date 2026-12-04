@@ -2,6 +2,7 @@ package lab8p2_christopherflores;
 
 import java.awt.Color;
 import java.awt.Font;
+import javax.swing.JColorChooser;
 import javax.swing.JOptionPane;
 
 /**
@@ -39,7 +40,7 @@ public class Main extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         Fuente = new javax.swing.JTextField();
         Tamaño = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        EstFuente = new javax.swing.JComboBox<>();
         CamLet = new javax.swing.JButton();
         CamFon = new javax.swing.JButton();
         CamFuent = new javax.swing.JButton();
@@ -117,7 +118,8 @@ public class Main extends javax.swing.JFrame {
 
         Tamaño.addActionListener(this::TamañoActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "Italica", "Negrita", "Negrita Italica" }));
+        EstFuente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "Italica", "Negrita", "Negrita Italica" }));
+        EstFuente.addActionListener(this::EstFuenteActionPerformed);
 
         CamLet.setText("C Letra");
         CamLet.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -199,7 +201,7 @@ public class Main extends javax.swing.JFrame {
                                     .addComponent(CamTam, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(29, 29, 29)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.LEADING, 0, 128, Short.MAX_VALUE)
+                                    .addComponent(EstFuente, javax.swing.GroupLayout.Alignment.LEADING, 0, 128, Short.MAX_VALUE)
                                     .addComponent(Nav, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(CamFon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                             .addComponent(Princ))
@@ -219,7 +221,7 @@ public class Main extends javax.swing.JFrame {
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(Fuente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(Tamaño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(EstFuente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -234,7 +236,7 @@ public class Main extends javax.swing.JFrame {
                     .addComponent(Rees)
                     .addComponent(Nav)
                     .addComponent(CamLet))
-                .addContainerGap(73, Short.MAX_VALUE))
+                .addContainerGap(116, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Portada", jPanel2);
@@ -291,7 +293,7 @@ public class Main extends javax.swing.JFrame {
                                     .addComponent(Autor)
                                     .addComponent(Año)
                                     .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 168, Short.MAX_VALUE)
                         .addComponent(jLabel9)
                         .addGap(35, 35, 35))))
         );
@@ -319,7 +321,7 @@ public class Main extends javax.swing.JFrame {
                     .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(31, 31, 31)
                 .addComponent(Regis)
-                .addContainerGap(55, Short.MAX_VALUE))
+                .addContainerGap(98, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Registrar", jPanel3);
@@ -354,7 +356,7 @@ public class Main extends javax.swing.JFrame {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(24, 24, 24)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 226, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 147, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                         .addComponent(jButton4)
@@ -392,7 +394,7 @@ public class Main extends javax.swing.JFrame {
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addContainerGap(83, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Catalogo", jPanel4);
@@ -430,7 +432,7 @@ public class Main extends javax.swing.JFrame {
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGap(41, 41, 41)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(75, Short.MAX_VALUE))
+                .addContainerGap(177, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -441,7 +443,7 @@ public class Main extends javax.swing.JFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton7)
                     .addComponent(jButton6))
-                .addContainerGap(39, Short.MAX_VALUE))
+                .addContainerGap(82, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Inventario", jPanel5);
@@ -526,11 +528,13 @@ public class Main extends javax.swing.JFrame {
     }//GEN-LAST:event_RegisMouseClicked
 
     private void CamFonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamFonMouseClicked
-
+        Color colores = JColorChooser.showDialog(this, "Ingrese el color papurri", Color.BLACK);
+        Princ.setBackground(colores);
     }//GEN-LAST:event_CamFonMouseClicked
 
     private void CamLetMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamLetMouseClicked
-
+        Color colores = JColorChooser.showDialog(this, "Ingrese el color papurri", Color.BLACK);
+        Princ.setForeground(colores);
     }//GEN-LAST:event_CamLetMouseClicked
 
     private void ReesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ReesMouseClicked
@@ -547,6 +551,27 @@ public class Main extends javax.swing.JFrame {
         Color colorf = Color.RED;
         Princ.setForeground(colorf);
     }//GEN-LAST:event_NavMouseClicked
+
+    private void EstFuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EstFuenteActionPerformed
+        int pos = EstFuente.getSelectedIndex();
+        Font fuent = Princ.getFont();
+
+        String frent = Fuente.getText();
+        int tam = fuent.getSize();
+        int est = fuent.getStyle();
+        if (pos == 0) {
+            est = Font.PLAIN;
+        } else if (pos == 1) {
+            est = Font.ITALIC;
+        } else if (pos == 2) {
+            est = Font.BOLD;
+        } else if (pos == 3) {
+            est = Font.BOLD + Font.ITALIC;
+        }
+
+        Font n = new Font(frent, est, tam);
+        Princ.setFont(n);
+    }//GEN-LAST:event_EstFuenteActionPerformed
 
     /**
      * @param args the command line arguments
@@ -580,6 +605,7 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JButton CamFuent;
     private javax.swing.JButton CamLet;
     private javax.swing.JButton CamTam;
+    private javax.swing.JComboBox<String> EstFuente;
     private javax.swing.JTextField Fuente;
     private javax.swing.JButton Nav;
     private javax.swing.JLabel Princ;
@@ -591,7 +617,6 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
