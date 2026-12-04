@@ -1,6 +1,5 @@
 package lab8p2_christopherflores;
 
-
 public class Biblioteca {
     String Nombre;
     String  Libro;

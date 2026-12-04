@@ -131,9 +131,9 @@
                                           </Group>
                                           <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="jComboBox1" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="jButton2" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="CamFon" alignment="0" pref="128" max="32767" attributes="0"/>
+                                              <Component id="jComboBox1" alignment="0" pref="128" max="32767" attributes="0"/>
+                                              <Component id="Nav" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="CamFon" alignment="0" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                       <Component id="Princ" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -177,7 +177,7 @@
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="Rees" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="jButton2" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="Nav" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="CamLet" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace pref="73" max="32767" attributes="0"/>
@@ -242,10 +242,11 @@
                 <Component class="javax.swing.JComboBox" name="jComboBox1">
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="3">
-                        <StringItem index="0" value="Negrita"/>
-                        <StringItem index="1" value="Item 2"/>
-                        <StringItem index="2" value="Item 3"/>
+                      <StringArray count="4">
+                        <StringItem index="0" value="Normal"/>
+                        <StringItem index="1" value="Italica"/>
+                        <StringItem index="2" value="Negrita"/>
+                        <StringItem index="3" value="Negrita Italica"/>
                       </StringArray>
                     </Property>
                   </Properties>
@@ -258,6 +259,7 @@
                     <Property name="text" type="java.lang.String" value="C Letra"/>
                   </Properties>
                   <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="CamLetMouseClicked"/>
                     <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CamLetActionPerformed"/>
                   </Events>
                 </Component>
@@ -265,6 +267,9 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="C Fondo"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="CamFonMouseClicked"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JButton" name="CamFuent">
                   <Properties>
@@ -286,11 +291,17 @@
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Reestablecer"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="ReesMouseClicked"/>
+                  </Events>
                 </Component>
-                <Component class="javax.swing.JButton" name="jButton2">
+                <Component class="javax.swing.JButton" name="Nav">
                   <Properties>
                     <Property name="text" type="java.lang.String" value="Navidad"/>
                   </Properties>
+                  <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="NavMouseClicked"/>
+                  </Events>
                 </Component>
                 <Component class="javax.swing.JLabel" name="Princ">
                   <Properties>
@@ -301,6 +312,7 @@
                       <Color blue="0" green="0" red="0" type="rgb"/>
                     </Property>
                     <Property name="text" type="java.lang.String" value="Feliz navidad desde la biblioteca"/>
+                    <Property name="opaque" type="boolean" value="true"/>
                   </Properties>
                 </Component>
               </SubComponents>

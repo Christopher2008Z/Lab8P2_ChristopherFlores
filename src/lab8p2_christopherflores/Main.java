@@ -1,5 +1,6 @@
 package lab8p2_christopherflores;
 
+import java.awt.Color;
 import java.awt.Font;
 import javax.swing.JOptionPane;
 
@@ -8,7 +9,7 @@ import javax.swing.JOptionPane;
  * @author uvato
  */
 public class Main extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Main.class.getName());
 
     /**
@@ -44,7 +45,7 @@ public class Main extends javax.swing.JFrame {
         CamFuent = new javax.swing.JButton();
         CamTam = new javax.swing.JButton();
         Rees = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        Nav = new javax.swing.JButton();
         Princ = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
@@ -116,12 +117,22 @@ public class Main extends javax.swing.JFrame {
 
         Tamaño.addActionListener(this::TamañoActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Negrita", "Item 2", "Item 3" }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "Italica", "Negrita", "Negrita Italica" }));
 
         CamLet.setText("C Letra");
+        CamLet.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                CamLetMouseClicked(evt);
+            }
+        });
         CamLet.addActionListener(this::CamLetActionPerformed);
 
         CamFon.setText("C Fondo");
+        CamFon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                CamFonMouseClicked(evt);
+            }
+        });
 
         CamFuent.setText("Fuente");
         CamFuent.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -138,12 +149,23 @@ public class Main extends javax.swing.JFrame {
         });
 
         Rees.setText("Reestablecer");
+        Rees.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                ReesMouseClicked(evt);
+            }
+        });
 
-        jButton2.setText("Navidad");
+        Nav.setText("Navidad");
+        Nav.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                NavMouseClicked(evt);
+            }
+        });
 
         Princ.setFont(new java.awt.Font("Times New Roman", 0, 24)); // NOI18N
         Princ.setForeground(new java.awt.Color(0, 0, 0));
         Princ.setText("Feliz navidad desde la biblioteca");
+        Princ.setOpaque(true);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -177,9 +199,9 @@ public class Main extends javax.swing.JFrame {
                                     .addComponent(CamTam, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(29, 29, 29)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(CamFon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 128, Short.MAX_VALUE)))
+                                    .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.LEADING, 0, 128, Short.MAX_VALUE)
+                                    .addComponent(Nav, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(CamFon, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                             .addComponent(Princ))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
@@ -210,7 +232,7 @@ public class Main extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Rees)
-                    .addComponent(jButton2)
+                    .addComponent(Nav)
                     .addComponent(CamLet))
                 .addContainerGap(73, Short.MAX_VALUE))
         );
@@ -459,41 +481,72 @@ public class Main extends javax.swing.JFrame {
 
     private void CamFuentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamFuentMouseClicked
         Font fuent = Princ.getFont();
-        
+
         String frent = Fuente.getText();
         int tam = fuent.getSize();
         int est = fuent.getStyle();
-        
-        Font n = new Font(frent,tam,est);
+
+        Font n = new Font(frent, tam, est);
         Princ.setFont(n);
     }//GEN-LAST:event_CamFuentMouseClicked
 
     private void CamTamMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamTamMouseClicked
         Font fuent = Princ.getFont();
-        
-        
+
+        String frent = Fuente.getText();
+        int tam = Integer.parseInt(Tamaño.getText());
+        int est = fuent.getStyle();
+
+        Font n = new Font(frent, tam, est);
+        Princ.setFont(n);
     }//GEN-LAST:event_CamTamMouseClicked
 
     private void RegisMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_RegisMouseClicked
         int an = 0;
-        
         String Aut = Autor.getText();
         String Tit = Titulo.getText();
         String a = Año.getText();
         if (a.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Año vacio");
-        }else{
+        } else {
             an = Integer.parseInt(a);
         }
-        
         if (Aut.isEmpty() || Tit.isEmpty()) {
             JOptionPane.showMessageDialog(this, "No deje espacios Vacios");
-        }else if(an < 1450 || an > 2026){
-            JOptionPane.showMessageDialog(this, "Año del libro no valido");
-        }else{
-            JOptionPane.showMessageDialog(this, "Libro Registrado Correctamente!!!");
+        } else {
+            if (an < 1450 || an > 2026) {
+                JOptionPane.showMessageDialog(this, "Año del libro no valido");
+            } else {
+                Autor.setText("");
+                Titulo.setText("");
+                Año.setText("");
+                JOptionPane.showMessageDialog(this, "Libro Registrado Correctamente!!!");
+            }
         }
     }//GEN-LAST:event_RegisMouseClicked
+
+    private void CamFonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamFonMouseClicked
+
+    }//GEN-LAST:event_CamFonMouseClicked
+
+    private void CamLetMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CamLetMouseClicked
+
+    }//GEN-LAST:event_CamLetMouseClicked
+
+    private void ReesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ReesMouseClicked
+        Font nueva = new Font(Font.SERIF, Font.PLAIN, 12);
+        Color colorb = Color.white;
+        Princ.setBackground(colorb);
+        Color colorf = Color.BLACK;
+        Princ.setForeground(colorf);
+    }//GEN-LAST:event_ReesMouseClicked
+
+    private void NavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_NavMouseClicked
+        Color colorb = Color.GREEN;
+        Princ.setBackground(colorb);
+        Color colorf = Color.RED;
+        Princ.setForeground(colorf);
+    }//GEN-LAST:event_NavMouseClicked
 
     /**
      * @param args the command line arguments
@@ -528,12 +581,12 @@ public class Main extends javax.swing.JFrame {
     private javax.swing.JButton CamLet;
     private javax.swing.JButton CamTam;
     private javax.swing.JTextField Fuente;
+    private javax.swing.JButton Nav;
     private javax.swing.JLabel Princ;
     private javax.swing.JButton Rees;
     private javax.swing.JButton Regis;
     private javax.swing.JTextField Tamaño;
     private javax.swing.JTextField Titulo;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton6;
